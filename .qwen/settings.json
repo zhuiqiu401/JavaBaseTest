@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chcp *)",
+      "Bash(type *)",
+      "Bash(javac *)",
+      "Bash(\"c:\\program files\\java\\jdk-25\\bin\\javac.exe\" *)",
+      "Bash(cmd *)",
+      "Bash(dir *)",
+      "Bash(\"c:\\program files\\eclipse adoptium\\jdk-17.0.18.8-hotspot\\bin\\javac.exe\" *)",
+      "Bash(c:\\resource\\idea\\java\\project\\project_1\\run_chat.bat)",
+      "Bash(timeout *)"
+    ]
+  },
+  "$version": 3
+}
