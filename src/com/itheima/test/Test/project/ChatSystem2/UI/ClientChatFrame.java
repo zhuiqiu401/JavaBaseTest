@@ -1,10 +1,16 @@
 package com.itheima.test.Test.project.ChatSystem2.UI;
 
 import com.itheima.test.Test.project.ChatSystem2.Server.ClientConstant;
+import com.itheima.test.Test.project.ChatSystem2.Tool.ColorPrint;
 
 import javax.swing.*;
-import javax.swing.text.*;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.Style;
+import javax.swing.text.StyleConstants;
+import javax.swing.text.StyledDocument;
 import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 public class ClientChatFrame extends JFrame {
 
@@ -88,7 +94,20 @@ public class ClientChatFrame extends JFrame {
         this.add(smsContentScrollPane, BorderLayout.CENTER);
         this.add(bottomPanel, BorderLayout.SOUTH);
         this.add(userListScrollPane, BorderLayout.EAST);
-
+        smsSend.setBorder(BorderFactory.createSoftBevelBorder(1, Color.GRAY, Color.BLACK));
+        smsSend.addKeyListener(new KeyAdapter()
+        {
+            @Override
+            public void keyPressed(KeyEvent e)
+            {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && !e.isShiftDown())
+                {
+                    e.consume();
+                    ClientConstant.clientWriter.sendGroupChat(ClientConstant.nickname, smsSend.getText());
+                    smsSend.setText("");
+                }
+            }
+        });
         sendBn.addActionListener(e -> {
             ClientConstant.clientWriter.sendGroupChat(ClientConstant.nickname,smsSend.getText());
             smsSend.setText("");
@@ -150,7 +169,8 @@ public class ClientChatFrame extends JFrame {
                 smsDoc.insertString(smsDoc.getLength(), "[系统] " + message + "\n", systemStyle);
                 smsContentPane.setCaretPosition(smsDoc.getLength());
             } catch (BadLocationException e) {
-                e.printStackTrace();
+                ColorPrint.printMsg(ColorPrint.ColorPrintType.RED, "ClientChatFrame", "Error: " + e.getMessage());
+
             }
         });
     }
