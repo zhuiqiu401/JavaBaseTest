@@ -130,7 +130,8 @@ public class BubblePanel extends JPanel {
                 }
             }
         }
-        if (line.length() > 0) {
+        if (!line.isEmpty())
+        {
             g2.drawString(line.toString(), x, curY);
         }
     }

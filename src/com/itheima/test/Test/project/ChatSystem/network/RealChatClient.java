@@ -5,10 +5,17 @@ import com.itheima.test.Test.project.ChatSystem.model.Message;
 
 import java.awt.*;
 import java.io.*;
-import java.net.*;
-import java.util.*;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
-import java.util.concurrent.*;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * 真实网络聊天客户端实现
@@ -41,8 +48,8 @@ public class RealChatClient implements ChatClient {
             System.out.println("正在连接服务器: " + host + ":" + port);
             socket = new Socket();
             socket.connect(new InetSocketAddress(host, port), 5000); // 5秒超时
-            out = new PrintWriter(new OutputStreamWriter(socket.getOutputStream(), "UTF-8"), true);
-            in = new BufferedReader(new InputStreamReader(socket.getInputStream(), "UTF-8"));
+            out = new PrintWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true);
+            in = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
             connected = true;
 
             // 启动消息接收线程

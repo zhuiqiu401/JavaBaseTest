@@ -191,7 +191,6 @@ public class ClientChatFrame extends JFrame {
             }
         });
     }
-
     public static void main(String[] args) {
         ClientChatFrame frame = new ClientChatFrame("user1,user2,user3");
         // 测试彩色文本

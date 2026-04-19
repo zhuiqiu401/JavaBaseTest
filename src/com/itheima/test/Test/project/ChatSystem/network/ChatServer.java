@@ -1,15 +1,16 @@
 package com.itheima.test.Test.project.ChatSystem.network;
 
-import com.itheima.test.Test.project.ChatSystem.model.Contact;
 import com.itheima.test.Test.project.ChatSystem.model.Message;
 
 import java.awt.*;
 import java.io.*;
-import java.net.*;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.List;
-import java.util.concurrent.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 聊天服务器
@@ -87,8 +88,8 @@ public class ChatServer {
         @Override
         public void run() {
             try {
-                in = new BufferedReader(new InputStreamReader(socket.getInputStream(), "UTF-8"));
-                out = new PrintWriter(new OutputStreamWriter(socket.getOutputStream(), "UTF-8"), true);
+                in = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+                out = new PrintWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true);
 
                 String line;
                 while ((line = in.readLine()) != null) {

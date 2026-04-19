@@ -3,25 +3,16 @@ package com.itheima.test.Test.project.ChatSystem;
 import com.itheima.test.Test.project.ChatSystem.model.Contact;
 import com.itheima.test.Test.project.ChatSystem.model.Message;
 import com.itheima.test.Test.project.ChatSystem.network.ChatClient;
-import com.itheima.test.Test.project.ChatSystem.network.MockChatClient;
 import com.itheima.test.Test.project.ChatSystem.network.RealChatClient;
-import com.itheima.test.Test.project.ChatSystem.ui.ChatPanel;
-import com.itheima.test.Test.project.ChatSystem.ui.ContactListPanel;
-import com.itheima.test.Test.project.ChatSystem.ui.CreateGroupDialog;
-import com.itheima.test.Test.project.ChatSystem.ui.EditProfileDialog;
-import com.itheima.test.Test.project.ChatSystem.ui.JoinGroupDialog;
-import com.itheima.test.Test.project.ChatSystem.ui.LoginDialog;
+import com.itheima.test.Test.project.ChatSystem.ui.*;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
+import java.util.*;
 import java.util.List;
 import java.util.Timer;
-import java.util.TimerTask;
 
 /**
  * ChatApp - 现代风格 Java Swing 聊天界面
@@ -214,7 +205,7 @@ public class ChatApp extends JFrame {
 
                     // 默认选中第一个联系人
                     if (!contacts.isEmpty()) {
-                        openChat(contacts.get(0));
+                        openChat(contacts.getFirst());
                     }
                 } else {
                     JOptionPane.showMessageDialog(this, "登录失败", "错误", JOptionPane.ERROR_MESSAGE);

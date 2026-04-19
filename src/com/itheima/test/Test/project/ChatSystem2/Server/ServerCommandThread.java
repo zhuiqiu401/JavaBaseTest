@@ -98,7 +98,7 @@ public class ServerCommandThread extends Thread
             sb.append("[").append(ServerConstant.ONLINE_USER_MAP.get(clientSocket)).append("-").append(clientSocket.getRemoteSocketAddress().toString()).append("]");
         }
         ServerConstant.serverCommandFrame.appendSystemMessage(sb.toString());
-        ColorPrint.printMsg(ColorPrint.ColorPrintType.WHITE, "Server", "Connected clients: " + sb.toString());
+        ColorPrint.printMsg(ColorPrint.ColorPrintType.WHITE, "Server", "Connected clients: " + sb);
     }
     private void sendOneClientMessage(String input)
     {
