@@ -1,16 +1,19 @@
 package com.itheima.test.Test.Reflection;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 class Person
 {
-    public String name;
+    private String name;
     private int age;
-
-    public Person()
-    {
-    }
+    private String sex;
+    private String hobby;
+    private int salary;
 
     public Person(String name, int age)
     {
@@ -18,19 +21,9 @@ class Person
         this.age = age;
     }
 
-    public void show()
-    {
-        System.out.println("show");
-    }
-
-    private void method()
-    {
-        System.out.println("method");
-    }
-
     //打印信息
     public void printInfo()
     {
-        System.out.println("name: " + name + ", age: " + age);
+        System.out.println("name: " + name + ", age: " + age + ", sex: " + sex + ", hobby: " + hobby + ", salary: " + salary);
     }
 }
