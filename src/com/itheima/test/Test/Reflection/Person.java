@@ -27,4 +27,10 @@ class Person
     {
         System.out.println("method");
     }
+
+    //打印信息
+    public void printInfo()
+    {
+        System.out.println("name: " + name + ", age: " + age);
+    }
 }
